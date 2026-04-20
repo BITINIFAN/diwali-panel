@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festival Wishes & Birthday Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@400;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root {
+    --gold: #FFD700;
+    --saffron: #FF6B00;
+    --diwali-bg: #1A0533;
+    --holi-bg: #0D1B2A;
+    --bday-bg: #0A0A1A;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Baloo 2','Noto Sans Devanagari',sans-serif; background:#080010; color:#fff; min-height:100vh; overflow-x:hidden; }
+
+/* TABS */
+.tab-bar { display:flex; justify-content:center; gap:10px; padding:20px 16px 14px; position:relative; z-index:10; flex-wrap:wrap; }
+.tab-btn { padding:10px 22px; border:2px solid rgba(255,215,0,0.4); background:transparent; color:rgba(255,255,255,0.6); border-radius:50px; font-family:‘Baloo 2’,sans-serif; font-size:14px; font-weight:700; cursor:pointer; transition:all 0.3s; }
+.tab-btn:hover { border-color:var(–gold); color:var(–gold); }
+.tab-btn.active { background:linear-gradient(135deg,var(–saffron),var(–gold)); border-color:transparent; color:#1A0533; box-shadow:0 0 20px rgba(255,180,0,0.5); }
+
+/* PANELS */
+.panel { display:none; animation:fadeIn 0.5s ease; }
+.panel.active { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);} }
+
+/* DIWALI */
+#diwali-panel { background:radial-gradient(ellipse at 50% 0%,#3D0D6B 0%,var(–diwali-bg) 60%); min-height:92vh; position:relative; overflow:hidden; }
+.diwali-stars,.fireworks { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.star { position:absolute; width:3px; height:3px; background:#fff; border-radius:50%; animation:twinkle var(–dur,2s) ease-in-out infinite alternate; }
+@keyframes twinkle { from{opacity:0.1;transform:scale(0.8);}to{opacity:1;transform:scale(1.4);} }
+.fw { position:absolute; width:6px; height:6px; border-radius:50%; animation:burst 2.5s ease-out infinite; opacity:0; }
+@keyframes burst { 0%{transform:translate(0,0) scale(0);opacity:1;}100%{transform:translate(var(–tx),var(–ty)) scale(0);opacity:0;} }
+.diwali-content { position:relative; z-index:2; text-align:center; padding:36px 20px 50px; }
+.diwali-mandala { font-size:66px; display:block; animation:spin 20s linear infinite; filter:drop-shadow(0 0 20px var(–gold)); margin-bottom:8px; }
+@keyframes spin { to{transform:rotate(360deg);} }
+.diwali-title { font-family:‘Cinzel Decorative’,serif; font-size:clamp(26px,7vw,60px); font-weight:900; background:linear-gradient(135deg,var(–gold),#FFF1AA,var(–saffron),var(–gold)); background-size:300% 300%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 3s ease infinite; line-height:1.1; }
+.diwali-subtitle { font-family:‘Noto Sans Devanagari’,sans-serif; font-size:clamp(20px,5vw,38px); font-weight:700; color:var(–gold); margin-top:6px; text-shadow:0 0 30px var(–saffron); }
+@keyframes shimmer { 0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;} }
+.diyas { display:flex; justify-content:center; gap:18px; margin:24px 0; flex-wrap:wrap; }
+.diya { font-size:48px; animation:flicker 1.5s ease-in-out infinite alternate; filter:drop-shadow(0 0 12px #FF8C00); }
+.diya:nth-child(2){animation-delay:0.3s;}.diya:nth-child(3){animation-delay:0.6s;font-size:58px;}.diya:nth-child(4){animation-delay:0.9s;}.diya:nth-child(5){animation-delay:1.2s;}
+@keyframes flicker { from{transform:scale(1) rotate(-3deg);filter:drop-shadow(0 0 8px #FF6600);}to{transform:scale(1.1) rotate(3deg);filter:drop-shadow(0 0 20px #FFCC00);} }
+
+/* HOLI */
+#holi-panel { background:var(–holi-bg); min-height:92vh; position:relative; overflow:hidden; }
+.color-blobs { position:absolute; inset:0; pointer-events:none; }
+.blob { position:absolute; border-radius:50%; filter:blur(60px); opacity:0.35; animation:blobMove var(–d,6s) ease-in-out infinite alternate; }
+@keyframes blobMove { from{transform:translate(0,0) scale(1);}to{transform:translate(var(–tx,20px),var(–ty,20px)) scale(1.1);} }
+.holi-content { position:relative; z-index:2; text-align:center; padding:36px 20px 50px; }
+.holi-title { font-family:‘Cinzel Decorative’,serif; font-size:clamp(30px,8vw,68px); font-weight:900; background:linear-gradient(90deg,#FF3CAC,#FFD700,#00E5FF,#FF3CAC); background-size:300% 100%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 2s linear infinite; }
+.holi-devanagari { font-family:‘Noto Sans Devanagari’,sans-serif; font-size:clamp(22px,6vw,48px); font-weight:700; background:linear-gradient(90deg,#FF6B6B,#FFE66D,#4ECDC4,#FF6B6B); background-size:300% 100%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 2s linear infinite; animation-delay:0.5s; }
+.color-powders { display:flex; justify-content:center; gap:12px; margin:22px 0; flex-wrap:wrap; }
+.powder { width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; animation:bounce 1s ease-in-out infinite alternate; }
+.powder:nth-child(2){animation-delay:0.2s;}.powder:nth-child(3){animation-delay:0.4s;}.powder:nth-child(4){animation-delay:0.6s;}.powder:nth-child(5){animation-delay:0.8s;}
+@keyframes bounce { from{transform:translateY(0);}to{transform:translateY(-12px);} }
+.color-dot { position:absolute; border-radius:50%; animation:floatUp linear infinite; opacity:0; }
+@keyframes floatUp { 0%{transform:translateY(100vh) scale(0);opacity:0;}20%{opacity:0.7;}80%{opacity:0.5;}100%{transform:translateY(-20vh) scale(1.5) rotate(180deg);opacity:0;} }
+
+/* BIRTHDAY */
+#bday-panel { background:var(–bday-bg); min-height:92vh; position:relative; overflow:hidden; }
+.confetti-bg { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.confetti-piece { position:absolute; border-radius:2px; animation:confettiFall linear infinite; opacity:0; }
+@keyframes confettiFall { 0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;} }
+.bday-content { position:relative; z-index:2; text-align:center; padding:36px 20px 50px; }
+.bday-cake { font-size:76px; display:block; animation:cakeWiggle 2s ease-in-out infinite; filter:drop-shadow(0 0 20px rgba(255,100,200,0.8)); }
+@keyframes cakeWiggle { 0%,100%{transform:rotate(-5deg) scale(1);}50%{transform:rotate(5deg) scale(1.08);} }
+.bday-title { font-family:‘Cinzel Decorative’,serif; font-size:clamp(24px,7vw,60px); font-weight:900; background:linear-gradient(135deg,#FF6EC7,#FFF176,#80DEEA,#FF6EC7); background-size:300% 300%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 2s ease infinite; line-height:1.1; }
+.style-row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:14px 0 0; }
+.style-chip { padding:6px 14px; border-radius:20px; border:1px solid rgba(255,150,200,0.4); background:transparent; color:rgba(255,255,255,0.6); font-size:12px; font-family:‘Baloo 2’,sans-serif; font-weight:700; cursor:pointer; transition:all 0.3s; text-transform:uppercase; letter-spacing:0.5px; }
+.style-chip.active,.style-chip:hover { background:linear-gradient(135deg,#FF6EC7,#7C83FF); border-color:transparent; color:#fff; }
+
+/* SHARED */
+.name-zone { background:rgba(255,255,255,0.05); border:1px solid rgba(255,215,0,0.3); border-radius:20px; padding:24px; max-width:520px; margin:0 auto 24px; backdrop-filter:blur(8px); }
+.name-zone label { display:block; color:rgba(255,215,0,0.8); font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; }
+.name-zone input { width:100%; padding:13px 18px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,215,0,0.4); border-radius:12px; color:#fff; font-family:‘Baloo 2’,sans-serif; font-size:17px; outline:none; transition:border-color 0.3s,box-shadow 0.3s; }
+.name-zone input:focus { border-color:var(–gold); box-shadow:0 0 15px rgba(255,215,0,0.3); }
+.name-zone input::placeholder { color:rgba(255,255,255,0.3); }
+.wish-display { font-family:‘Cinzel Decorative’,serif; font-size:clamp(18px,5vw,34px); color:var(–gold); text-shadow:0 0 30px rgba(255,180,0,0.7); min-height:46px; transition:all 0.4s; padding:10px 0; }
+.holi-name-display { font-family:‘Cinzel Decorative’,serif; font-size:clamp(20px,6vw,44px); min-height:58px; padding:10px; background:linear-gradient(135deg,#FF3CAC,#FFD700,#00E5FF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; transition:all 0.4s; }
+.diwali-msg,.holi-msg { max-width:480px; margin:16px auto; font-size:16px; color:rgba(255,220,180,0.85); line-height:1.8; font-family:‘Noto Sans Devanagari’,sans-serif; }
+.holi-msg { color:rgba(255,255,255,0.85); }
+
+.poster-card { max-width:560px; margin:24px auto 8px; background:linear-gradient(135deg,rgba(255,100,180,0.12),rgba(80,120,255,0.12)); border:1px solid rgba(255,150,200,0.3); border-radius:24px; padding:32px 24px; backdrop-filter:blur(12px); position:relative; overflow:hidden; box-shadow:0 0 60px rgba(255,100,200,0.15); }
+.bday-name-display { font-family:‘Cinzel Decorative’,serif; font-size:clamp(22px,6vw,48px); font-weight:900; line-height:1.2; min-height:66px; background:linear-gradient(135deg,#FFD700,#FF6EC7,#80DEEA); background-size:200% 200%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 3s ease infinite; transition:all 0.4s; display:block; margin-bottom:14px; }
+.bday-tagline { font-family:‘Playfair Display’,serif; font-style:italic; font-size:clamp(13px,3vw,18px); color:rgba(255,230,255,0.8); line-height:1.6; position:relative; z-index:1; }
+.bday-decoration { display:flex; justify-content:center; gap:10px; margin:18px 0; font-size:34px; position:relative; z-index:1; }
+.bday-decoration span { animation:pop 1s ease-in-out infinite alternate; display:inline-block; }
+.bday-decoration span:nth-child(2){animation-delay:0.2s;}.bday-decoration span:nth-child(3){animation-delay:0.4s;}.bday-decoration span:nth-child(4){animation-delay:0.6s;}.bday-decoration span:nth-child(5){animation-delay:0.8s;}
+@keyframes pop { from{transform:scale(1);}to{transform:scale(1.3) rotate(10deg);} }
+
+/* ACTION BAR */
+.action-bar { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:22px; padding:0 16px 10px; }
+.action-btn { display:flex; align-items:center; gap:7px; padding:13px 20px; border:none; border-radius:50px; font-family:‘Baloo 2’,sans-serif; font-size:14px; font-weight:800; cursor:pointer; transition:all 0.25s; letter-spacing:0.3px; position:relative; overflow:hidden; }
+.action-btn:active { transform:scale(0.95); }
+.btn-copy { background:rgba(255,255,255,0.09); border:1.5px solid rgba(255,215,0,0.5); color:var(–gold); }
+.btn-copy:hover { background:rgba(255,215,0,0.12); }
+.btn-download { background:linear-gradient(135deg,#FF6B00,#FFD700); color:#1A0533; box-shadow:0 4px 18px rgba(255,180,0,0.4); }
+.btn-download:hover { box-shadow:0 8px 28px rgba(255,180,0,0.6); transform:translateY(-2px); }
+.btn-share { background:linear-gradient(135deg,#25D366,#128C7E); color:#fff; box-shadow:0 4px 18px rgba(37,211,102,0.35); }
+.btn-share:hover { box-shadow:0 8px 28px rgba(37,211,102,0.5); transform:translateY(-2px); }
+.btn-icon-txt { display:flex; align-items:center; gap:6px; }
+.spinner { width:15px; height:15px; border:2px solid rgba(0,0,0,0.3); border-top-color:#1A0533; border-radius:50%; animation:spin 0.6s linear infinite; display:none; }
+.btn-loading .btn-icon-txt { display:none; }
+.btn-loading .spinner { display:block; }
+
+/* TOAST */
+.copy-toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(80px); background:rgba(15,15,25,0.97); color:var(–gold); padding:13px 28px; border-radius:50px; font-family:‘Baloo 2’,sans-serif; font-weight:700; border:1px solid rgba(255,215,0,0.4); transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1); z-index:9999; white-space:nowrap; font-size:15px; }
+.copy-toast.show { transform:translateX(-50%) translateY(0); }
+
+/* HIDDEN RENDER CARDS */
+.render-card { position:fixed; left:-9999px; top:0; width:900px; pointer-events:none; z-index:-1; }
+
+#diwali-render { background:radial-gradient(ellipse at 50% 0%,#3D0D6B 0%,#1A0533 100%); padding:60px 50px; text-align:center; font-family:‘Baloo 2’,sans-serif; }
+#diwali-render .r-emoji { font-size:80px; display:block; margin-bottom:16px; }
+#diwali-render .r-title { font-family:‘Cinzel Decorative’,serif; font-size:58px; font-weight:900; color:#FFD700; text-shadow:0 0 30px #FF6B00,0 0 60px #FF6B0080; }
+#diwali-render .r-sub { font-family:‘Noto Sans Devanagari’,sans-serif; font-size:38px; font-weight:700; color:#FFD700; margin-top:8px; }
+#diwali-render .r-diyas { font-size:56px; margin:30px 0; letter-spacing:14px; }
+#diwali-render .r-name { font-family:‘Cinzel Decorative’,serif; font-size:50px; color:#FFD700; margin-bottom:20px; text-shadow:0 0 30px rgba(255,180,0,0.8); }
+#diwali-render .r-msg { font-family:‘Noto Sans Devanagari’,sans-serif; font-size:26px; color:rgba(255,220,180,0.9); line-height:1.9; }
+#diwali-render .r-border { border-top:2px solid rgba(255,215,0,0.35); margin:28px 0; }
+#diwali-render .r-footer { color:rgba(255,215,0,0.45); font-size:18px; font-family:‘Baloo 2’,sans-serif; }
+
+#holi-render { background:linear-gradient(135deg,#0D1B2A 0%,#1a0533 100%); padding:60px 50px; text-align:center; font-family:‘Baloo 2’,sans-serif; position:relative; overflow:hidden; }
+#holi-render .rh-blob1 { position:absolute; width:320px; height:320px; border-radius:50%; background:#FF3CAC; filter:blur(80px); opacity:0.3; top:-60px; left:-80px; }
+#holi-render .rh-blob2 { position:absolute; width:280px; height:280px; border-radius:50%; background:#00E5FF; filter:blur(80px); opacity:0.25; bottom:-60px; right:-60px; }
+#holi-render .rh-blob3 { position:absolute; width:220px; height:220px; border-radius:50%; background:#FFD700; filter:blur(70px); opacity:0.18; top:40%; right:5%; }
+#holi-render .r-title { font-family:‘Cinzel Decorative’,serif; font-size:70px; font-weight:900; color:#FFD700; text-shadow:0 0 40px #FF3CAC; position:relative; }
+#holi-render .r-sub { font-family:‘Noto Sans Devanagari’,sans-serif; font-size:38px; font-weight:700; color:#fff; margin-top:8px; position:relative; }
+#holi-render .r-colors { font-size:56px; margin:28px 0; letter-spacing:12px; position:relative; }
+#holi-render .r-name { font-family:‘Cinzel Decorative’,serif; font-size:54px; font-weight:900; color:#FF3CAC; text-shadow:0 0 30px rgba(255,60,172,0.6); margin-bottom:20px; position:relative; }
+#holi-render .r-msg { font-family:‘Noto Sans Devanagari’,sans-serif; font-size:26px; color:rgba(255,255,255,0.9); line-height:1.9; position:relative; }
+#holi-render .r-border { border-top:2px solid rgba(255,60,172,0.4); margin:26px 0; position:relative; }
+#holi-render .r-footer { color:rgba(255,255,255,0.35); font-size:18px; font-family:‘Baloo 2’,sans-serif; position:relative; }
+
+#bday-render { background:linear-gradient(135deg,#0A0A1A 0%,#1a0533 100%); padding:60px 50px; text-align:center; font-family:‘Baloo 2’,sans-serif; position:relative; overflow:hidden; }
+#bday-render .rb-glow1 { position:absolute; width:420px; height:420px; border-radius:50%; background:#FF6EC7; filter:blur(100px); opacity:0.18; top:-110px; left:-110px; }
+#bday-render .rb-glow2 { position:absolute; width:420px; height:420px; border-radius:50%; background:#7C83FF; filter:blur(100px); opacity:0.15; bottom:-110px; right:-110px; }
+#bday-render .r-cake { font-size:90px; display:block; margin-bottom:14px; position:relative; }
+#bday-render .r-title { font-family:‘Cinzel Decorative’,serif; font-size:62px; font-weight:900; color:#FF6EC7; text-shadow:0 0 40px rgba(255,110,199,0.6); position:relative; }
+#bday-render .r-name { font-family:‘Cinzel Decorative’,serif; font-size:60px; font-weight:900; margin:22px 0 14px; position:relative; }
+#bday-render .r-deco { font-size:48px; letter-spacing:12px; margin:18px 0; position:relative; }
+#bday-render .r-tagline { font-family:‘Playfair Display’,serif; font-style:italic; font-size:24px; color:rgba(255,230,255,0.85); line-height:1.7; position:relative; }
+#bday-render .r-border { border-top:1px solid rgba(255,110,199,0.3); margin:24px 0; position:relative; }
+#bday-render .r-footer { color:rgba(255,110,199,0.4); font-size:18px; font-family:‘Baloo 2’,sans-serif; position:relative; }
+</style>
+
+</head>
+<body>
+
+<!-- HIDDEN RENDER CARDS -->
+
+<div id="diwali-render" class="render-card">
+  <div class="r-emoji">✨🪔✨</div>
+  <div class="r-title">Happy Diwali</div>
+  <div class="r-sub">दीपावली की हार्दिक शुभकामनाएँ</div>
+  <div class="r-border"></div>
+  <div class="r-diyas">🪔🪔🔥🪔🪔</div>
+  <div class="r-name" id="d-render-name">प्रिय मित्र,</div>
+  <div class="r-msg">रोशनी का यह पावन त्योहार आपके जीवन में<br>सुख, समृद्धि और खुशियाँ लेकर आए।<br><br>🌟 दीप जले, दिल खिले 🌟</div>
+  <div class="r-border"></div>
+  <div class="r-footer">Festival Wishes ✨</div>
+</div>
+
+<div id="holi-render" class="render-card">
+  <div class="rh-blob1"></div><div class="rh-blob2"></div><div class="rh-blob3"></div>
+  <div class="r-title">Happy Holi! 🎨</div>
+  <div class="r-sub">होली की हार्दिक शुभकामनाएँ 🌈</div>
+  <div class="r-border"></div>
+  <div class="r-colors">🔴🟡🔵🟢🌸</div>
+  <div class="r-name" id="h-render-name">प्रिय दोस्त,</div>
+  <div class="r-msg">रंगों के इस पवित्र त्योहार पर<br>आपकी ज़िंदगी भी इन रंगों जैसी<br><br>🌈 रंगीन और खूबसूरत हो! 🌈<br><br><em style="color:#FFD700">बुरा न मानो, होली है!</em></div>
+  <div class="r-border"></div>
+  <div class="r-footer">Festival Wishes ✨</div>
+</div>
+
+<div id="bday-render" class="render-card">
+  <div class="rb-glow1"></div><div class="rb-glow2"></div>
+  <span class="r-cake">🎂</span>
+  <div class="r-title">Happy Birthday!</div>
+  <div class="r-border"></div>
+  <div class="r-name" id="b-render-name" style="color:#FFD700;">Your Name Here</div>
+  <div class="r-deco">🎈 🎉 💫 🎉 🎈</div>
+  <div class="r-tagline" id="b-render-tagline">"आज आपका दिन है — आज सब आपके लिए है!<br>जन्मदिन मुबारक हो! 🎂✨"</div>
+  <div class="r-border"></div>
+  <div class="r-footer">Birthday Wishes 🎉</div>
+</div>
+
+<!-- TABS -->
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('diwali',this)">🪔 दिवाली</button>
+  <button class="tab-btn" onclick="switchTab('holi',this)">🎨 होली</button>
+  <button class="tab-btn" onclick="switchTab('bday',this)">🎂 Birthday</button>
+</div>
+
+<!-- DIWALI PANEL -->
+
+<div id="diwali-panel" class="panel active">
+  <div class="diwali-stars" id="diwali-stars"></div>
+  <div class="fireworks" id="fireworks"></div>
+  <div class="diwali-content">
+    <span class="diwali-mandala">✨</span>
+    <h1 class="diwali-title">Happy Diwali</h1>
+    <p class="diwali-subtitle">दीपावली की हार्दिक शुभकामनाएँ</p>
+    <div class="diyas">
+      <span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🔥</span><span class="diya">🪔</span><span class="diya">🪔</span>
+    </div>
+    <div class="name-zone">
+      <label>✨ नाम लिखें — Enter Name</label>
+      <input type="text" id="diwali-name" placeholder="e.g. Priya, Rahul..." oninput="updateDiwali()" maxlength="30">
+      <div class="wish-display" id="diwali-wish-display" style="margin-top:16px;">प्रिय मित्र,</div>
+    </div>
+    <p class="diwali-msg">🪔 रोशनी का यह पावन त्योहार आपके जीवन में<br>सुख, समृद्धि और खुशियाँ लेकर आए।<br><strong style="color:var(--gold)">दीप जले, दिल खिले।</strong></p>
+    <div class="action-bar">
+      <button class="action-btn btn-copy" onclick="copyWish('diwali')">
+        <span class="btn-icon-txt">📋 Wish Copy</span>
+      </button>
+      <button class="action-btn btn-download" id="diwali-dl-btn" onclick="downloadCard('diwali')">
+        <div class="spinner"></div>
+        <span class="btn-icon-txt">⬇️ Card Download</span>
+      </button>
+      <button class="action-btn btn-share" onclick="shareCard('diwali')">
+        <span class="btn-icon-txt">🔗 Share</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- HOLI PANEL -->
+
+<div id="holi-panel" class="panel">
+  <div class="color-blobs" id="color-blobs"></div>
+  <div class="holi-content">
+    <h1 class="holi-title">Happy Holi!</h1>
+    <p class="holi-devanagari">होली की हार्दिक शुभकामनाएँ 🌈</p>
+    <div class="color-powders">
+      <div class="powder" style="background:#FF3B3B20;color:#FF3B3B;box-shadow:0 0 20px #FF3B3B40">🔴</div>
+      <div class="powder" style="background:#FFD70020;color:#FFD700;box-shadow:0 0 20px #FFD70040">🟡</div>
+      <div class="powder" style="background:#00E5FF20;color:#00E5FF;box-shadow:0 0 20px #00E5FF40">🔵</div>
+      <div class="powder" style="background:#00FF8820;color:#00FF88;box-shadow:0 0 20px #00FF8840">🟢</div>
+      <div class="powder" style="background:#FF3CAC20;color:#FF3CAC;box-shadow:0 0 20px #FF3CAC40">🌸</div>
+    </div>
+    <div class="name-zone" style="border-color:rgba(255,100,200,0.4);background:rgba(255,255,255,0.05);">
+      <label style="color:rgba(255,100,200,0.9)">🌈 नाम लिखें — Enter Name</label>
+      <input type="text" id="holi-name" placeholder="e.g. Anjali, Amit..." oninput="updateHoli()" maxlength="30" style="border-color:rgba(255,100,200,0.4)">
+      <div class="holi-name-display" id="holi-name-display" style="margin-top:16px;">प्यारे दोस्त,</div>
+    </div>
+    <p class="holi-msg">🌈 रंगों के इस पवित्र त्योहार पर<br>आपकी ज़िंदगी भी इन रंगों जैसी<br><strong style="background:linear-gradient(90deg,#FF3CAC,#FFD700,#00E5FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent">रंगीन और खूबसूरत</strong> हो!</p>
+    <div class="action-bar">
+      <button class="action-btn btn-copy" style="border-color:rgba(255,100,200,0.5);color:#FF3CAC" onclick="copyWish('holi')">
+        <span class="btn-icon-txt">📋 Wish Copy</span>
+      </button>
+      <button class="action-btn btn-download" id="holi-dl-btn" onclick="downloadCard('holi')" style="background:linear-gradient(135deg,#FF3CAC,#7C3AED);color:#fff;box-shadow:0 4px 18px rgba(255,60,172,0.4);">
+        <div class="spinner" style="border-top-color:#fff;border-color:rgba(255,255,255,0.3);"></div>
+        <span class="btn-icon-txt">⬇️ Card Download</span>
+      </button>
+      <button class="action-btn btn-share" onclick="shareCard('holi')">
+        <span class="btn-icon-txt">🔗 Share</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- BIRTHDAY PANEL -->
+
+<div id="bday-panel" class="panel">
+  <div class="confetti-bg" id="confetti-bg"></div>
+  <div class="bday-content">
+    <span class="bday-cake">🎂</span>
+    <h1 class="bday-title">Happy Birthday!</h1>
+    <p style="color:rgba(255,200,255,0.7);font-size:15px;margin-top:4px;font-family:'Playfair Display',serif;font-style:italic;">जन्मदिन की हार्दिक बधाई 🎉</p>
+    <div class="name-zone" style="border-color:rgba(255,100,200,0.4);background:rgba(255,255,255,0.04);">
+      <label style="color:rgba(255,150,220,0.9)">🎁 Birthday Person का नाम</label>
+      <input type="text" id="bday-name" placeholder="e.g. Sneha, Vikram..." oninput="updateBday()" maxlength="25" style="border-color:rgba(255,100,200,0.4)">
+      <div class="style-row">
+        <button class="style-chip active" onclick="setStyle('royal',this)">👑 Royal</button>
+        <button class="style-chip" onclick="setStyle('neon',this)">⚡ Neon</button>
+        <button class="style-chip" onclick="setStyle('golden',this)">✨ Golden</button>
+        <button class="style-chip" onclick="setStyle('pastel',this)">🌸 Pastel</button>
+      </div>
+    </div>
+    <div class="poster-card">
+      <div class="bday-decoration"><span>🎈</span><span>⭐</span><span>🎉</span><span>⭐</span><span>🎈</span></div>
+      <span class="bday-name-display" id="bday-name-display">Your Name Here</span>
+      <p class="bday-tagline" id="bday-tagline">"आज आपका दिन है — आज सब आपके लिए है!<br>जन्मदिन मुबारक हो! 🎂✨"</p>
+      <div class="bday-decoration"><span>🕯️</span><span>🎊</span><span>💫</span><span>🎊</span><span>🕯️</span></div>
+    </div>
+    <div class="action-bar">
+      <button class="action-btn btn-copy" style="border-color:rgba(255,100,200,0.5);color:#FF6EC7" onclick="copyWish('bday')">
+        <span class="btn-icon-txt">📋 Wish Copy</span>
+      </button>
+      <button class="action-btn btn-download" id="bday-dl-btn" onclick="downloadCard('bday')" style="background:linear-gradient(135deg,#FF6EC7,#7C83FF);color:#fff;box-shadow:0 4px 18px rgba(255,110,200,0.4);">
+        <div class="spinner" style="border-top-color:#fff;border-color:rgba(255,255,255,0.3);"></div>
+        <span class="btn-icon-txt">⬇️ Card Download</span>
+      </button>
+      <button class="action-btn btn-share" onclick="shareCard('bday')">
+        <span class="btn-icon-txt">🔗 Share</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="copy-toast" id="toast">✅ Done!</div>
+
+<script>
+/* SWITCH TAB */
+function switchTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id+'-panel').classList.add('active');
+  btn.classList.add('active');
+}
+
+/* STARS */
+const starsEl=document.getElementById('diwali-stars');
+for(let i=0;i<80;i++){
+  const s=document.createElement('div');s.className='star';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+  s.style.setProperty('--dur',(1+Math.random()*2)+'s');
+  s.style.animationDelay=Math.random()*3+'s';starsEl.appendChild(s);
+}
+/* FIREWORKS */
+const fwEl=document.getElementById('fireworks');
+const fwColors=['#FFD700','#FF6B6B','#00E5FF','#FF3CAC','#7FFF00','#FFA500'];
+for(let i=0;i<25;i++){
+  const fw=document.createElement('div');fw.className='fw';
+  fw.style.left=(10+Math.random()*80)+'%';fw.style.top=(5+Math.random()*60)+'%';
+  fw.style.background=fwColors[Math.floor(Math.random()*fwColors.length)];
+  fw.style.setProperty('--tx',(Math.random()*140-70)+'px');
+  fw.style.setProperty('--ty',(Math.random()*140-70)+'px');
+  fw.style.animationDuration=(2+Math.random()*2)+'s';
+  fw.style.animationDelay=Math.random()*3+'s';fwEl.appendChild(fw);
+}
+/* HOLI BLOBS */
+const blobsEl=document.getElementById('color-blobs');
+[{c:'#FF3CAC',x:'-10%',y:'5%',s:300},{c:'#FFD700',x:'70%',y:'10%',s:250},
+ {c:'#00E5FF',x:'50%',y:'60%',s:350},{c:'#7FFF00',x:'5%',y:'65%',s:200},{c:'#FF6B6B',x:'80%',y:'50%',s:220}]
+.forEach(b=>{
+  const el=document.createElement('div');el.className='blob';
+  el.style.background=b.c;el.style.left=b.x;el.style.top=b.y;
+  el.style.width=el.style.height=b.s+'px';
+  el.style.setProperty('--d',(5+Math.random()*4)+'s');
+  el.style.setProperty('--tx',(Math.random()*40-20)+'px');
+  el.style.setProperty('--ty',(Math.random()*40-20)+'px');blobsEl.appendChild(el);
+});
+/* FLOATING DOTS */
+const holiPanel=document.getElementById('holi-panel');
+const dotColors=['#FF3CAC','#FFD700','#00E5FF','#FF6B6B','#7FFF00','#FF6EC7','#80DEEA'];
+for(let i=0;i<30;i++){
+  const dot=document.createElement('div');dot.className='color-dot';
+  const size=6+Math.random()*14;
+  dot.style.width=dot.style.height=size+'px';
+  dot.style.background=dotColors[Math.floor(Math.random()*dotColors.length)];
+  dot.style.left=Math.random()*100+'%';
+  dot.style.animationDuration=(5+Math.random()*8)+'s';
+  dot.style.animationDelay=Math.random()*8+'s';holiPanel.appendChild(dot);
+}
+/* CONFETTI */
+const confEl=document.getElementById('confetti-bg');
+const confColors=['#FF6EC7','#FFD700','#80DEEA','#FF6B6B','#B5EFCD','#FFF176','#7C83FF'];
+for(let i=0;i<45;i++){
+  const c=document.createElement('div');c.className='confetti-piece';
+  c.style.left=Math.random()*100+'%';
+  c.style.background=confColors[Math.floor(Math.random()*confColors.length)];
+  c.style.animationDuration=(4+Math.random()*6)+'s';
+  c.style.animationDelay=Math.random()*6+'s';
+  c.style.width=(6+Math.random()*6)+'px';c.style.height=(10+Math.random()*10)+'px';
+  c.style.borderRadius=Math.random()>0.5?'50%':'2px';confEl.appendChild(c);
+}
+
+/* NAME UPDATES */
+function updateDiwali(){
+  const name=document.getElementById('diwali-name').value.trim();
+  const txt=name?`प्रिय ${name},`:'प्रिय मित्र,';
+  document.getElementById('diwali-wish-display').textContent=txt;
+  document.getElementById('d-render-name').textContent=txt;
+}
+function updateHoli(){
+  const name=document.getElementById('holi-name').value.trim();
+  const txt=name?`प्रिय ${name},`:'प्यारे दोस्त,';
+  document.getElementById('holi-name-display').textContent=txt;
+  document.getElementById('h-render-name').textContent=txt;
+}
+
+let currentStyle='royal';
+const styleGradients={
+  royal:'linear-gradient(135deg,#FFD700,#FF6EC7,#80DEEA)',
+  neon:'linear-gradient(135deg,#00FF88,#00E5FF,#FF3CAC)',
+  golden:'linear-gradient(135deg,#FFD700,#FFA500,#FF8C00)',
+  pastel:'linear-gradient(135deg,#FFB3C6,#FFC9B5,#C9F0FF)',
+};
+const styleSolid={royal:'#FFD700',neon:'#00FF88',golden:'#FFA500',pastel:'#FFB3C6'};
+const styleTaglines={
+  royal:'"आज आपका दिन है — आज सब आपके लिए है!<br>जन्मदिन मुबारक हो! 🎂✨"',
+  neon:'"Shine bright like the star you are! ⚡<br>Happy Birthday — go celebrate! 🚀"',
+  golden:'"सोने जैसा दिल, हीरे जैसी शख्सियत —<br>आपको बहुत बहुत बधाई! 👑🌟"',
+  pastel:'"May your day be as sweet as cake 🌸<br>and full of love & laughter! 💕"',
+};
+function setStyle(style,btn){
+  currentStyle=style;
+  document.querySelectorAll('.style-chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');updateBday();
+}
+function updateBday(){
+  const name=document.getElementById('bday-name').value.trim();
+  const el=document.getElementById('bday-name-display');
+  el.textContent=name||'Your Name Here';
+  el.style.background=styleGradients[currentStyle];
+  el.style.webkitBackgroundClip='text';el.style.backgroundClip='text';el.style.webkitTextFillColor='transparent';
+  document.getElementById('bday-tagline').innerHTML=styleTaglines[currentStyle];
+  const rn=document.getElementById('b-render-name');
+  rn.textContent=name||'Your Name Here';rn.style.color=styleSolid[currentStyle];
+  document.getElementById('b-render-tagline').innerHTML=styleTaglines[currentStyle];
+}
+
+/* TOAST */
+function showToast(msg,color){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.color=color||'var(--gold)';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* COPY */
+function copyWish(type){
+  const msgs={
+    diwali:()=>{const n=document.getElementById('diwali-name').value.trim();
+      return `🪔✨ Happy Diwali!\nदीपावली की हार्दिक शुभकामनाएँ ✨🪔\n\nप्रिय ${n||'मित्र'},\n\nरोशनी का यह पावन त्योहार आपके जीवन में सुख, समृद्धि और खुशियाँ लेकर आए।\n🪔 दीप जले, दिल खिले। 🪔\n\nशुभकामनाओं के साथ 💛`;},
+    holi:()=>{const n=document.getElementById('holi-name').value.trim();
+      return `🌈🎨 Happy Holi!\nहोली की हार्दिक शुभकामनाएँ 🎨🌈\n\nप्रिय ${n||'दोस्त'},\n\nरंगों के इस पवित्र त्योहार पर आपकी ज़िंदगी भी रंगीन और खूबसूरत हो!\n\nबुरा न मानो, होली है! 💛❤️💙💚💜`;},
+    bday:()=>{const n=document.getElementById('bday-name').value.trim();
+      return `🎂🎉 Happy Birthday!\nजन्मदिन की हार्दिक बधाई 🎉🎂\n\n${n?`प्रिय ${n},\n\n`:''}आज आपका दिन है — आज सब आपके लिए है!\nआपको जन्मदिन की ढेर सारी शुभकामनाएँ! 🎈🌟\n\nMay all your dreams come true! 💫`;}
+  };
+  navigator.clipboard.writeText(msgs[type]()).then(()=>showToast('📋 Wish copied!'));
+}
+
+/* DOWNLOAD */
+async function downloadCard(type){
+  const btn=document.getElementById(type+'-dl-btn');
+  btn.classList.add('btn-loading');
+  const renderMap={diwali:'diwali-render',holi:'holi-render',bday:'bday-render'};
+  const fileNames={diwali:'Diwali-Wish.png',holi:'Holi-Wish.png',bday:'Birthday-Card.png'};
+  const el=document.getElementById(renderMap[type]);
+  el.style.left='-9999px';el.style.top='0';
+  try{
+    const canvas=await html2canvas(el,{
+      scale:2,useCORS:true,allowTaint:true,
+      backgroundColor:null,logging:false,
+      width:900,windowWidth:900,
+    });
+    const link=document.createElement('a');
+    link.download=fileNames[type];
+    link.href=canvas.toDataURL('image/png',1.0);
+    link.click();
+    showToast('📥 Card downloaded!','#4ADE80');
+  }catch(e){
+    showToast('⚠️ Try again','#F87171');
+  }finally{
+    btn.classList.remove('btn-loading');
+  }
+}
+
+/* SHARE */
+async function shareCard(type){
+  const textMap={
+    diwali:()=>{const n=document.getElementById('diwali-name').value.trim();return `🪔 Happy Diwali${n?' to '+n:''}! दीपावली की हार्दिक शुभकामनाएँ ✨`;},
+    holi:()=>{const n=document.getElementById('holi-name').value.trim();return `🌈 Happy Holi${n?' to '+n:''}! होली की हार्दिक शुभकामनाएँ 🎨`;},
+    bday:()=>{const n=document.getElementById('bday-name').value.trim();return `🎂 Happy Birthday ${n}! जन्मदिन मुबारक हो 🎉✨`;}
+  };
+
+  if(navigator.share){
+    // Try sharing with image
+    const renderMap={diwali:'diwali-render',holi:'holi-render',bday:'bday-render'};
+    const el=document.getElementById(renderMap[type]);
+    try{
+      const canvas=await html2canvas(el,{scale:2,useCORS:true,allowTaint:true,backgroundColor:null,logging:false,width:900,windowWidth:900});
+      canvas.toBlob(async(blob)=>{
+        const file=new File([blob],type+'-wish.png',{type:'image/png'});
+        try{
+          await navigator.share({title:'Festival Wishes 🎊',text:textMap[type](),files:[file]});
+          showToast('✅ Shared!','#4ADE80');
+        }catch{
+          // share without image
+          try{await navigator.share({title:'Festival Wishes',text:textMap[type]()});showToast('✅ Shared!','#4ADE80');}
+          catch{waFallback(textMap[type]());}
+        }
+      },'image/png');
+    }catch{
+      try{await navigator.share({title:'Festival Wishes',text:textMap[type]()});showToast('✅ Shared!','#4ADE80');}
+      catch{waFallback(textMap[type]());}
+    }
+  }else{
+    waFallback(textMap[type]());
+  }
+}
+
+function waFallback(text){
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  showToast('💬 WhatsApp open हो रहा है...','#25D366');
+}
+</script>
+
+</body>
+</html>
